@@ -110,8 +110,12 @@ public class ObjReader {
 
 		Polygon result = new Polygon();
 		result.setVertexIndices(onePolygonVertexIndices);
-		result.setTextureVertexIndices(onePolygonTextureVertexIndices);
-		result.setNormalIndices(onePolygonNormalIndices);
+		if (!onePolygonTextureVertexIndices.isEmpty()) {
+			result.setTextureVertexIndices(onePolygonTextureVertexIndices);
+		}
+		if (!onePolygonNormalIndices.isEmpty()) {
+			result.setNormalIndices(onePolygonNormalIndices);
+		}
 		return result;
 	}
 
